@@ -54,3 +54,30 @@ control
 
 `table(name)`: 连接指定名称的表
 不存在返回Error错误，成功返回Object: Table
+
+
+# Class: Table
+> 用来管理数据表内容的功能
+下面是使用`table`的示例
+```javascript
+import filddb from 'node-file-db';
+control
+    // 创建数据库
+    .createDB('test')
+    // 创建表
+    .create('user')
+    // 查询表
+    .where({name: 'xxx'});
+```
+## Methods
+* data
+* where
+* insert
+* deleterow
+* update
+***
+`data()`: 返回连接表的全部数据,返回json数组
+`where({field: value})`: 查询数据表中符合指定字段对应值所有数据行，file-字段；value-字段值。返回json数组
+`insert({})`: 数据表中插入数据
+`deleterow({field: value})`: 删除对应字段以及值的行数据
+`update({field: value}, {})`: 更新对应字段以及值的数据行。返回Object：table
