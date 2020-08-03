@@ -1,4 +1,4 @@
-# Object fileDB
+# Object: fileDB
 > 用来创建文件系统型数据库对象，主要提供创建数据库功能特性。
 下面是使用`fileDB`创建数据库得例子
 ```javascript
@@ -7,8 +7,27 @@ import filddb from 'node-file-db';
 control.createDB('test');
 ```
 ## Methods
+* config
 * createDB
 * db
 * deleteDB
 * dbs
+
+***
+config({root: 'xxx'}):配置数据库创建目录
+返回object: fileDB
+
+createDB(name):创建数据库，传入数据库名称，如果未存在此名称数据库则创建，如果已存在则返回已存在得数据库对象。
+返回Object: db
+
+db(): 返回当前连接得数据库对象。
+返回Object: db
+
+deleteDB(name):删除指定名称得数据库。
+返回Object: db
+
+dbs(): 返回当前所存在得所有数据库名称。
+返回Array[string]
+
+
 
