@@ -14,25 +14,25 @@ control.createDB('test');
 * dbs
 
 ***
-config({root: 'xxx'}):配置数据库创建目录
+`config({root: 'xxx'})`:配置数据库创建目录
 返回object: fileDB
 
-createDB(name):创建数据库，传入数据库名称，如果未存在此名称数据库则创建，如果已存在则返回已存在得数据库对象。
+`createDB(name)`:创建数据库，传入数据库名称，如果未存在此名称数据库则创建，如果已存在则返回已存在得数据库对象。
 返回Object: db
 
-db(): 返回当前连接得数据库对象。
+`db()`: 返回当前连接得数据库对象。
 返回Object: db
 
-deleteDB(name):删除指定名称得数据库。
+`deleteDB(name)`:删除指定名称得数据库。
 返回Object: db
 
-dbs(): 返回当前所存在得所有数据库名称。
+`dbs()`: 返回当前所存在得所有数据库名称。
 返回Array[string]
 
 # Class: DB
 > 用来管理某个数据库的数据表维护功能,不可直接使用此类，此类与fileDB绑定，因此需要在先行用fileDB创建/链接到某个数据库后才能使用此类中功能。
 
-下面是使用`db`得示例
+下面是使用`db`的示例
 ```javascript
 control
     // 创建数据库
@@ -41,3 +41,16 @@ control
     .create('user');
 ```
 
+## Methods
+* create
+* drop
+* table
+***
+`create(name)`: 创建指定名称表，如果存在同名表会被覆盖。
+返回Object: Table
+
+`drop(name)`: 删除指定名称的表。
+成功则返回Object: Table，失败返回Error错误
+
+`table(name)`: 连接指定名称的表
+不存在返回Error错误，成功返回Object: Table
