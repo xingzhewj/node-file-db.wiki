@@ -77,7 +77,11 @@ control
 * update
 ***
 `data()`: 返回连接表的全部数据,返回json数组
+
 `where({field: value})`: 查询数据表中符合指定字段对应值所有数据行，file-字段；value-字段值。返回json数组
+
 `insert({})`: 数据表中插入数据
+
 `deleterow({field: value})`: 删除对应字段以及值的行数据
+
 `update({field: value}, {})`: 更新对应字段以及值的数据行。返回Object：table
