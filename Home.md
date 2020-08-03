@@ -29,5 +29,15 @@ deleteDB(name):删除指定名称得数据库。
 dbs(): 返回当前所存在得所有数据库名称。
 返回Array[string]
 
+# Class: DB
+> 用来管理某个数据库的数据表维护功能,不可直接使用此类，此类与fileDB绑定，因此需要在先行用fileDB创建/链接到某个数据库后才能使用此类中功能。
 
+下面是使用`db`得示例
+```javascript
+control
+    // 创建数据库
+    .createDB('test')
+    // 创建表
+    .create('user');
+```
 
